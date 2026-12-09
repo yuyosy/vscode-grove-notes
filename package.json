@@ -2,7 +2,7 @@
   "name": "vscode-grove-notes",
   "displayName": "GroveNotes - Note Explorer",
   "description": "%extension.description%",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "publisher": "yuyosy",
   "license": "MIT",
   "repository": {
@@ -476,6 +476,40 @@
           "default": 20,
           "minimum": 0,
           "description": "%config.view.recentLimit.description%"
+        },
+        "grove-notes.view.recentDisplayFormat": {
+          "type": "string",
+          "enum": [
+            "relativePath",
+            "fileName",
+            "parentFolder",
+            "topFolder"
+          ],
+          "enumDescriptions": [
+            "%config.view.displayFormat.relativePath%",
+            "%config.view.displayFormat.fileName%",
+            "%config.view.displayFormat.parentFolder%",
+            "%config.view.displayFormat.topFolder%"
+          ],
+          "default": "fileName",
+          "markdownDescription": "%config.view.recentDisplayFormat.description%"
+        },
+        "grove-notes.view.pinnedDisplayFormat": {
+          "type": "string",
+          "enum": [
+            "relativePath",
+            "fileName",
+            "parentFolder",
+            "topFolder"
+          ],
+          "enumDescriptions": [
+            "%config.view.displayFormat.relativePath%",
+            "%config.view.displayFormat.fileName%",
+            "%config.view.displayFormat.parentFolder%",
+            "%config.view.displayFormat.topFolder%"
+          ],
+          "default": "fileName",
+          "markdownDescription": "%config.view.pinnedDisplayFormat.description%"
         },
         "grove-notes.counterStartsAtOne": {
           "type": "boolean",

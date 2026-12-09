@@ -13,6 +13,8 @@ export const Configurations = {
   ViewHiddenPatterns: 'view.hiddenPatterns',
   ViewUseGitignore: 'view.useGitignore',
   ViewRecentLimit: 'view.recentLimit',
+  ViewRecentDisplayFormat: 'view.recentDisplayFormat',
+  ViewPinnedDisplayFormat: 'view.pinnedDisplayFormat',
   CounterStartsAtOne: 'counterStartsAtOne',
   TagsPredefined: 'tags.predefined',
   TagsEnableInView: 'tags.enableTagsInView',

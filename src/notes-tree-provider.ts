@@ -5,6 +5,7 @@ import { getJjModifiedFiles } from './commands/jj-operations';
 import {
   getEnableTagsInView,
   getHideIgnoreFilesInTagsView,
+  getNoteDisplayFormat,
   getNotePath,
   getPathSeparatorOption,
   getRecentLimit,
@@ -15,6 +16,7 @@ import {
 import { NoteActivity } from './note-activity';
 import type { NoteTreeItem } from './types';
 import {
+  getNoteDisplayLabel,
   getRelativeDisplayPath,
   readDirEntries,
   SYSTEM_IGNORE_PATTERNS,
@@ -249,11 +251,14 @@ export class NotesTreeProvider
       paths: string[],
     ) => {
       if (paths.length === 0) return;
+      const format = getNoteDisplayFormat(
+        kind === 'rootPinned' ? 'pinned' : 'recent',
+      );
       const files = paths.map(
         (filePath): NoteTreeItem => ({
           kind: 'file',
           filePath,
-          label: getRelativeDisplayPath(notePath, filePath, separator),
+          label: getNoteDisplayLabel(notePath, filePath, format, separator),
         }),
       );
       roots.push(

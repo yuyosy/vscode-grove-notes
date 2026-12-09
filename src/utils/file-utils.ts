@@ -10,6 +10,27 @@ import { createGitignoreFilter } from './gitignore-utils';
 export const SYSTEM_IGNORE_PATTERNS: ReadonlyArray<string> = ['.git', '.jj'];
 
 export type PathSeparatorOption = 'auto' | 'slash' | 'backslash';
+export type NoteDisplayFormat =
+  | 'relativePath'
+  | 'fileName'
+  | 'parentFolder'
+  | 'topFolder';
+
+export function getNoteDisplayLabel(
+  basePath: string,
+  targetPath: string,
+  format: NoteDisplayFormat,
+  separatorOption: PathSeparatorOption = 'auto',
+): string {
+  const parts = path.relative(basePath, targetPath).split(path.sep);
+  let displayParts = parts;
+  if (format === 'fileName') displayParts = parts.slice(-1);
+  if (format === 'parentFolder') displayParts = parts.slice(-2);
+  if (format === 'topFolder' && parts.length > 2) {
+    displayParts = [parts[0], '...', parts[parts.length - 1]];
+  }
+  return normalizePathSeparators(displayParts.join(path.sep), separatorOption);
+}
 
 export function resolvePathSeparator(option: PathSeparatorOption): string {
   if (option === 'slash') return '/';

@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Refer to the GitHub main branch for the latest changes after release.
 
+## [0.4.1] - 2026-12-09
+
+### Added
+
+- Add display format settings for Recent and Pinned, with relative paths, file names, parent folders, and abbreviated top-level folder paths.
+
 ## [0.4.0] - 2026-11-16
 
 ### Added
@@ -76,7 +82,8 @@ Refer to the GitHub main branch for the latest changes after release.
 
 - Initial release.
 
-[Unreleased]: https://github.com/yuyosy/vscode-grove-notes/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/yuyosy/vscode-grove-notes/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/yuyosy/vscode-grove-notes/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/yuyosy/vscode-grove-notes/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/yuyosy/vscode-grove-notes/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/yuyosy/vscode-grove-notes/compare/v0.2.1...v0.3.0
