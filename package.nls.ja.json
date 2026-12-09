@@ -46,6 +46,12 @@
   "viewsWelcome.notesView.contents": "$(notebook) Notes\n\nノートフォルダーがまだ設定されていません。\nフォルダーを選んで Markdown ノートを管理しましょう。\n\n[$(folder-opened) ノートフォルダーを選択](command:grove-notes.selectNotesFolder)\n\nまたはコマンドパレット（Ctrl+Shift+P）で `Notes: Setup Notes Folder` を実行してください。\n\nパスを直接入力したい場合は $(settings-gear) [設定を開く](command:workbench.action.openSettings?%5B%22grove-notes.notePath%22%5D) から指定できます。\n\nテンプレートパス・ノートタイトルの形式・除外パターン・タグ・Jujutsu 連携など、さまざまな設定が用意されています。\n\n$(settings-gear) [拡張機能の設定を開く](command:workbench.action.openSettings?%5B%22grove-notes%22%5D)",
 
   "config.title": "GroveNotes",
+  "config.view.recentDisplayFormat.description": "Recent のノートの表示形式を指定します。\n\n| 値 | 表示例 |\n|---|---|\n| `fileName`（既定値） | `note.md` |\n| `relativePath` | `projects/topic/note.md` |\n| `parentFolder` | `topic/note.md` |\n| `topFolder` | `projects/.../note.md` |\n\nパスはノートフォルダーを基準とします。直下のファイルは、どの形式でもファイル名のみを表示します。`...` は省略する中間階層がある場合だけ表示します。区切り文字は `#grove-notes.pathSeparator#` に従います。",
+  "config.view.pinnedDisplayFormat.description": "Pinned のノートの表示形式を指定します。\n\n| 値 | 表示例 |\n|---|---|\n| `fileName`（既定値） | `note.md` |\n| `relativePath` | `projects/topic/note.md` |\n| `parentFolder` | `topic/note.md` |\n| `topFolder` | `projects/.../note.md` |\n\nパスはノートフォルダーを基準とします。直下のファイルは、どの形式でもファイル名のみを表示します。`...` は省略する中間階層がある場合だけ表示します。区切り文字は `#grove-notes.pathSeparator#` に従います。",
+  "config.view.displayFormat.relativePath": "ノートフォルダーを基準としたフルパス（projects/topic/note.md）。",
+  "config.view.displayFormat.fileName": "ファイル名のみ（note.md）。",
+  "config.view.displayFormat.parentFolder": "1階層上のフォルダーとファイル名（topic/note.md）。",
+  "config.view.displayFormat.topFolder": "トップ階層とファイル名。中間の階層を省略します（projects/.../note.md）。",
   "config.view.recentLimit.description": "Recent に表示する最近開いたノートの最大件数です。0 にすると Recent を非表示にします。",
   "config.notePath.description": "ノートを保存するフォルダーのパスを指定します",
   "config.templatePath.description": "テンプレートフォルダーのパスを指定します。空の場合は <notePath>/.templates が使われます。",

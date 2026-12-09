@@ -5,7 +5,10 @@ import {
   DEFAULT_RECENT_LIMIT,
   EXTENSION_ID,
 } from './contributions/configurations';
-import type { PathSeparatorOption } from './utils/file-utils';
+import type {
+  NoteDisplayFormat,
+  PathSeparatorOption,
+} from './utils/file-utils';
 
 export function getConfig() {
   return vscode.workspace.getConfiguration(EXTENSION_ID);
@@ -34,6 +37,16 @@ export function getDefaultExtension(): string {
 
 export function getPathSeparatorOption(): PathSeparatorOption {
   return getConfig().get<PathSeparatorOption>(Conf.PathSeparator) ?? 'auto';
+}
+
+export function getNoteDisplayFormat(
+  section: 'recent' | 'pinned',
+): NoteDisplayFormat {
+  const key =
+    section === 'recent'
+      ? Conf.ViewRecentDisplayFormat
+      : Conf.ViewPinnedDisplayFormat;
+  return getConfig().get<NoteDisplayFormat>(key) ?? 'fileName';
 }
 
 /** Patterns hidden from the tree view only; still scanned for tags and recent notes. */
